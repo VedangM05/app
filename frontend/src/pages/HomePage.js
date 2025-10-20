@@ -48,7 +48,8 @@ const HomePage = () => {
       const response = await axios.get(`${API}/seasons`);
       setSeasons(response.data.seasons);
       if (response.data.seasons.length > 0) {
-        setSelectedSeason(response.data.seasons[response.data.seasons.length - 1]);
+        const latestSeason = response.data.seasons[response.data.seasons.length - 1];
+        setSelectedSeason(latestSeason.toString());
       }
     } catch (error) {
       console.error("Error fetching seasons:", error);
