@@ -63,7 +63,7 @@ const HomePage = () => {
       const response = await axios.get(`${API}/races/${year}`);
       setRaces(response.data.races);
       if (response.data.races.length > 0) {
-        setSelectedRace(response.data.races[0].round);
+        setSelectedRace(response.data.races[0].round.toString());
       }
     } catch (error) {
       console.error("Error fetching races:", error);
