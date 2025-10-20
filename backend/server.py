@@ -197,9 +197,6 @@ async def get_track_info(year: int, round: int):
             if not winner.empty:
                 most_successful = winner.iloc[0]['Abbreviation']
         
-        # Get circuit info
-        circuit_info = session.get_circuit_info()
-        
         track_info = {
             "name": event['EventName'],
             "location": event['Location'],
@@ -208,12 +205,6 @@ async def get_track_info(year: int, round: int):
             "corners": None,
             "mostSuccessfulDriver": most_successful
         }
-        
-        # Try to extract circuit length from circuit info
-        if circuit_info is not None:
-            rotation = circuit_info.get('Rotation', None)
-            if rotation is not None:
-                track_info['corners'] = rotation
         
         return {"year": year, "round": round, "trackInfo": track_info}
     except Exception as e:
