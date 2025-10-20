@@ -110,19 +110,17 @@ async def get_race_simulation(year: int, round: int):
         session = fastf1.get_session(year, round, 'R')
         session.load()
         
-        drivers = session.drivers
+        results = session.results
         driver_info = []
         
-        for driver in drivers:
-            driver_data = session.get_driver(driver)
-            if driver_data is not None:
-                driver_info.append({
-                    "abbreviation": driver,
-                    "number": str(driver_data['DriverNumber']),
-                    "fullName": driver_data['FullName'],
-                    "teamName": driver_data['TeamName'],
-                    "teamColor": driver_data['TeamColor']
-                })
+        for idx, row in results.iterrows():
+            driver_info.append({
+                "abbreviation": row['Abbreviation'],
+                "number": str(row['DriverNumber']),
+                "fullName": row['FullName'],
+                "teamName": row['TeamName'],
+                "teamColor": row['TeamColor']
+            })
         
         # Get position data
         laps = session.laps
