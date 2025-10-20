@@ -18,9 +18,9 @@ const API = `${BACKEND_URL}/api`;
 
 const HomePage = () => {
   const [seasons, setSeasons] = useState([]);
-  const [selectedSeason, setSelectedSeason] = useState(\"\");
+  const [selectedSeason, setSelectedSeason] = useState("");
   const [races, setRaces] = useState([]);
-  const [selectedRace, setSelectedRace] = useState(\"\");
+  const [selectedRace, setSelectedRace] = useState("");
   const [raceResults, setRaceResults] = useState([]);
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("results");
